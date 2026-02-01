@@ -1,0 +1,399 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #ffffff;
+  color: #000000;
+  overflow-x: hidden;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  transition: color 0.3s ease;
+  position: relative;
+  padding: 4px 0;
+}
+
+.navbar ul li::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #000000;
+  transition: width 0.3s ease;
+}
+
+.navbar ul li:hover::after,
+.navbar ul li.active::after {
+  width: 100%;
+}
+
+.navbar ul li:hover,
+.navbar ul li.active {
+  color: #000000;
+}
+
+.navbar-scroll {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  top: 15px;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 8% 80px;
+  background: #ffffff;
+  position: relative;
+  gap: 30px;
+}
+
+.hero-photo {
+  flex-shrink: 0;
+}
+
+.hero-photo img {
+  width: 250px;
+  height: 250px;
+  border-radius: 0;
+  object-fit: cover;
+  border: 3px solid #000000;
+  display: block;
+}
+
+.hero-left {
+  max-width: 600px;
+  text-align: left;
+}
+
+.hero-left h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  min-height: 60px;
+}
+
+.typing-text {
+  font-family: 'Courier New', monospace;
+}
+
+.cursor {
+  color: #000000;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+.hero-info {
+  padding: 40px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.hero-info h3 {
+  font-size: 22px;
+  color: #333333;
+  margin: 0 0 16px 0;
+  font-weight: 400;
+}
+
+.hero-info p {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* SECTIONS */
+section {
+  padding: 100px 8%;
+  position: relative;
+}
+
+section h2 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  text-align: center;
+  color: #000000;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #000000;
+  border-radius: 2px;
+}
+
+/* ABOUT SECTION */
+.about {
+  background: #f5f5f5;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.about p {
+  max-width: 800px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #333333;
+  text-align: center;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* SKILLS SECTION */
+.skills {
+  background: #ffffff;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.skill-box {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+}
+
+.skill {
+  padding: 14px 28px;
+  background: #000000;
+  color: #ffffff;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid #000000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.skill:hover {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+/* EDUCATION SECTION */
+.education {
+  background: #f5f5f5;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.edu-card {
+  max-width: 700px;
+  width: 100%;
+  padding: 35px;
+  margin: 20px 0;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.edu-card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.edu-card h3 {
+  font-size: 24px;
+  color: #000000;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.edu-card p {
+  font-size: 16px;
+  color: #333333;
+  margin-bottom: 8px;
+}
+
+.edu-card span {
+  font-size: 14px;
+  color: #666666;
+  font-style: italic;
+}
+
+/* CONTACT SECTION */
+.contact {
+  background: #ffffff;
+  min-height: 50vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.contact p {
+  font-size: 18px;
+  color: #333333;
+  margin: 15px 0;
+  padding: 15px 30px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.contact p:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.contact a {
+  color: #000000;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.contact a:hover {
+  border-bottom: 1px solid #000000;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    padding: 100px 20px 60px;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-photo {
+    order: -1;
+  }
+
+  .hero-photo img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-left {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 36px;
+    min-height: 50px;
+  }
+
+  .hero-info {
+    padding: 30px 20px;
+  }
+
+  .hero-info h3 {
+    font-size: 18px;
+  }
+
+  .hero-info p {
+    font-size: 16px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+    font-size: 12px;
+  }
+
+  section {
+    padding: 60px 5%;
+  }
+
+  section h2 {
+    font-size: 36px;
+  }
+
+  .skill-box {
+    gap: 12px;
+  }
+
+  .skill {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .edu-card {
+    padding: 25px;
+  }
+}
